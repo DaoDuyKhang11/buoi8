@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link
+  href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+  rel="stylesheet"
+/>
+
+<script
+  src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js">
+</script>
+
+    <title>Tin Tức</title>
+
+    <style>
+        .highlight {
+            background-color: yellow;
+            padding: 2px;
+        }
+    </style>
+</head>
+<body>
+ <nav class="navbar navbar-expand-lg bg-body-tertiary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#" style="color: blueviolet;">Nicker</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+      
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="#">Tin Tức Mới Nhất</a>
+        </li>
+      </ul>
+              <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="margin-left: 30px;">
+            Chủ Đề
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Giết NGười</a></li>
+            <li><a class="dropdown-item" href="#">Trò Chơi Điện Tử</a></li>
+            <li><a class="dropdown-item" href="#">Campuchia</a></li>
+            <li><hr class="dropdown-divider"></li>
+            
+          </ul>
+        </li>
+
+      <form class="d-flex" role="search">
+        <input id="searchInput" class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+        <button class="btn btn-outline-success" type="button" id="btnSearch">Search</button>
+      </form>
+    </div>
+  </div>
+</nav>
+
+<div class="container text-center">
+  <div class="row align-items-start">
+
+    <div class="col">
+      <div class="card" style="width: 350px; height: 350px;">
+        <img src="1.jpg" class="card-img-top" alt="...">
+        <div class="card-body">
+          <h5 class="card-title">Ronaldo gánh Bồ Đào Nha</h5>
+          <a href="#" class="btn btn-primary">Xem</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card" style="width: 350px; height: 350px;">
+        <img src="2.jpg" class="card-img-top" alt="...">
+        <div class="card-body">
+          <h5 class="card-title">Sanguinius bị Horus xiên</h5>
+          <a href="#" class="btn btn-primary">Xem</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card" style="width: 350px; height: 350px;">
+        <img src="download.jpg" class="card-img-top" alt="...">
+        <div class="card-body">
+          <h5 class="card-title">Hiện trường cây xăng 36</h5>
+          <a href="#" class="btn btn-primary">Xem</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const searchInput = document.getElementById("searchInput");
+  const titles = document.querySelectorAll(".card-title");
+
+  function highlight(text, keyword) {
+    const lower = text.toLowerCase();
+    const key = keyword.toLowerCase();
+
+    if (!key || !lower.includes(key)) return text;
+
+    const start = lower.indexOf(key);
+    const end = start + key.length;
+
+    return (
+      text.substring(0, start) +
+      `<span class="highlight">` +
+      text.substring(start, end) +
+      `</span>` +
+      text.substring(end)
+    );
+  }
+
+  searchInput.addEventListener("input", () => {
+    const keyword = searchInput.value.toLowerCase();
+
+    titles.forEach(title => {
+      const originalText = title.textContent;
+      title.innerHTML = highlight(originalText, keyword);
+    });
+  });
+</script>
+
+</body>
+</html>
